@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1769e0"><title>AI SATHI — Your AI Companion</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">✦</div><div><b>AI SATHI</b><small>Your smart companion</small></div></div>
+      <button class="new-chat" id="newChat">＋ New chat</button>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="chat">▤ <span>AI Chat</span></button>
+      <button class="nav-item" data-view="image">▧ <span>AI Image Generator</span></button>
+      <button class="nav-item" data-view="pdf">▧ <span>PDF Tools</span></button>
+      <button class="nav-item" data-view="image-tools">◈ <span>Image Tools</span></button>
+      <div class="nav-label">YOUR CHATS</div>
+      <div id="chatList" class="chat-list"><p class="muted tiny">Log in to save your chats.</p></div>
+      <div class="sidebar-bottom">
+        <div id="userBadge" class="user-badge"><div class="avatar">?</div><div><b>Guest</b><small>Not signed in</small></div></div>
+        <button class="nav-item hidden" id="adminLink">⚙ <span>Admin dashboard</span></button>
+        <button class="nav-item" id="authButton">↗ <span>Login / Register</span></button>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">AI SATHI <span>/</span> <b id="crumbName">AI Chat</b></div><div class="top-actions"><span class="status-dot"></span><span class="muted tiny">All-in-one AI workspace</span></div></header>
+      <section class="view active" id="view-chat">
+        <div class="chat-wrap">
+          <div class="welcome" id="welcome"><div class="sparkle">✦</div><h1>What can I help you with?</h1><p>Ask anything. Learn, create, plan and solve with AI SATHI.</p>
+            <div class="suggestions"><button class="suggestion">Explain a topic in simple Hindi</button><button class="suggestion">Help me write a professional email</button><button class="suggestion">Create a study timetable</button><button class="suggestion">Debug my code</button></div></div>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm" class="composer"><textarea id="prompt" rows="1" placeholder="Message AI SATHI..." maxlength="12000"></textarea><button class="send" type="submit" aria-label="Send">↑</button></form>
+          <p class="disclaimer">AI can make mistakes. Verify important information.</p>
+        </div>
+      </section>
+      <section class="view" id="view-image">
+        <div class="tool-page"><div class="eyebrow">CREATE WITH AI</div><h1>AI Image Generator</h1><p class="muted">Turn your ideas into images. An image API must be configured by the site owner.</p>
+          <div class="panel"><label for="imagePrompt">Describe the image you want</label><textarea id="imagePrompt" rows="4" placeholder="A beautiful sunrise over the Himalayas, digital art..."></textarea><button class="primary" id="generateImage">Generate image <span>✦</span></button><div id="imageStatus" class="notice hidden"></div><div id="imageResult" class="image-result"></div></div>
+        </div>
+      </section>
+      <section class="view" id="view-pdf">
+        <div class="tool-page"><div class="eyebrow">DOCUMENT WORKSPACE</div><h1>PDF Tools</h1><p class="muted">Merge PDFs or extract one page into a new PDF. Files are processed by this website's server.</p>
+          <div class="tool-grid">
+            <div class="panel"><div class="tool-icon">▤</div><h3>Merge PDF files</h3><p class="muted tiny">Combine 2–8 PDF files into one document.</p><input id="mergeFiles" type="file" accept="application/pdf,.pdf" multiple><button class="primary" id="mergeBtn">Merge PDFs</button><div id="mergeStatus" class="notice hidden"></div></div>
+            <div class="panel"><div class="tool-icon">▧</div><h3>Extract a PDF page</h3><p class="muted tiny">Save one selected page as a separate PDF.</p><input id="splitFile" type="file" accept="application/pdf,.pdf"><label for="pageNumber">Page number</label><input id="pageNumber" type="number" min="1" value="1"><button class="primary" id="splitBtn">Extract page</button><div id="splitStatus" class="notice hidden"></div></div>
+          </div>
+        </div>
+      </section>
+      <section class="view" id="view-image-tools">
+        <div class="tool-page"><div class="eyebrow">QUICK IMAGE UTILITIES</div><h1>Image Tools</h1><p class="muted">Resize and compress an image in your browser.</p>
+          <div class="panel"><label for="imageFile">Choose an image</label><input id="imageFile" type="file" accept="image/*"><div class="form-row"><div><label for="imgWidth">Width (px)</label><input id="imgWidth" type="number" min="1" max="6000" value="800"></div><div><label for="imgHeight">Height (px)</label><input id="imgHeight" type="number" min="1" max="6000" value="800"></div><div><label for="imgQuality">Quality</label><select id="imgQuality"><option value=".9">High</option><option value=".75" selected>Balanced</option><option value=".55">Smaller file</option></select></div></div><button class="primary" id="resizeBtn">Resize & compress</button><div id="resizeStatus" class="notice hidden"></div><img id="resizePreview" class="resize-preview hidden" alt="Resized preview"><a id="downloadImage" class="download-link hidden" download="ai-sathi-image.jpg">Download image</a></div>
+        </div>
+      </section>
+      <section class="view" id="view-admin"><div class="tool-page"><div class="eyebrow">CONTROL CENTER</div><h1>Admin dashboard</h1><p class="muted">Overview of platform activity and registered users.</p><div id="adminContent" class="panel">Loading dashboard…</div></div></section>
+    </main>
+  </div>
+  <div class="modal hidden" id="authModal"><div class="modal-card"><button class="close" id="closeAuth">×</button><div class="brand modal-brand"><div class="brand-mark">✦</div><b>AI SATHI</b></div><h2 id="authTitle">Welcome back</h2><p class="muted tiny" id="authSubtitle">Sign in to continue to your workspace.</p><form id="authForm"><div id="nameField" class="hidden"><label for="authName">Full name</label><input id="authName" autocomplete="name"></div><label for="authEmail">Email address</label><input id="authEmail" type="email" required autocomplete="email"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="10" autocomplete="current-password"><button class="primary full" id="authSubmit">Login</button><div id="authError" class="notice hidden"></div></form><p class="switch-auth"><span id="switchText">New to AI SATHI?</span> <button id="switchAuth">Create account</button></p></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body></html>
